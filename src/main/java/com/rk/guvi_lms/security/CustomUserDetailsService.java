@@ -1,17 +1,14 @@
-package com.rk.guvi_lms.service;
+package com.rk.guvi_lms.security;
 
 import com.rk.guvi_lms.model.User;
 import com.rk.guvi_lms.repository.UserRepository;
-import com.rk.guvi_lms.security.AppUser;
 import lombok.RequiredArgsConstructor;
-import org.springframework.security.core.authority.SimpleGrantedAuthority;
 
 import org.springframework.security.core.userdetails.UserDetails;
 import org.springframework.security.core.userdetails.UserDetailsService;
 import org.springframework.security.core.userdetails.UsernameNotFoundException;
+import org.springframework.security.crypto.bcrypt.BCryptPasswordEncoder;
 import org.springframework.stereotype.Service;
-
-import java.util.Collections;
 
 @Service
 @RequiredArgsConstructor
@@ -23,6 +20,8 @@ public class CustomUserDetailsService implements UserDetailsService {
     public UserDetails loadUserByUsername(String username) throws UsernameNotFoundException {
         User user = userRepository.findByUsername(username)
                 .orElseThrow(() -> new UsernameNotFoundException("User not found"));
+
+        user.setPassword(new BCryptPasswordEncoder().encode(user.getPassword()));
 
 //        return new org.springframework.security.core.userdetails.User(
 //                user.getUsername(),

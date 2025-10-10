@@ -1,6 +1,5 @@
 package com.rk.guvi_lms.security;
 
-import com.rk.guvi_lms.service.CustomUserDetailsService;
 import lombok.RequiredArgsConstructor;
 import org.springframework.context.annotation.Bean;
 import org.springframework.context.annotation.Configuration;
