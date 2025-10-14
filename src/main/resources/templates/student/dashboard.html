@@ -1,0 +1,63 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Student Dashboard</title>
+</head>
+<body>
+<h2>Welcome, Student</h2>
+
+<div th:if="${message}" style="color:green;" th:text="${message}"></div>
+
+<ul>
+    <li><a th:href="@{/student/courses}">Browse Courses</a></li>
+    <li><a th:href="@{/logout}">Logout</a></li>
+</ul>
+
+<h3>Enrolled Courses</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Progress</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="enr : ${enrollments}">
+        <td th:text="${enr.course.title}"></td>
+        <td th:text="${enr.progress + '%'}"></td>
+        <td>
+            <a th:href="@{'/student/courses/' + ${enr.course.id} + '/lessons'}">View Lessons</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+
+<h3>Available Courses</h3>
+<table border="1">
+    <thead>
+    <tr>
+        <th>Course</th>
+        <th>Description</th>
+        <th>Enroll</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:each="c : ${courses}">
+        <td th:text="${c.title}"></td>
+        <td th:text="${c.description}"></td>
+        <td>
+            <form th:action="@{'/student/courses/' + ${c.id} + '/enroll'}" method="post">
+                <button type="submit"
+                        th:disabled="${#lists.contains(enrollments.![course.id], c.id)}"
+                >
+                    <span th:if="${#lists.contains(enrollments.![course.id], c.id)}">Enrolled</span>
+                    <span th:if="${!#lists.contains(enrollments.![course.id], c.id)}">Enroll</span>
+                </button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

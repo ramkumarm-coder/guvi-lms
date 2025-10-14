@@ -32,9 +32,5 @@ public class Enrollment {
     @JoinColumn(name = "course_id", nullable = false)
     private Course course;
 
-    @CreationTimestamp
-    private LocalDateTime enrolledAt;
-
-    @Column(nullable = false)
-    private Integer progress = 0; // 0 - 100
+    private LocalDateTime enrolledAt = LocalDateTime.now();
 }

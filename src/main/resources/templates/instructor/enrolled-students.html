@@ -1,0 +1,38 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Enrolled Students</title>
+    <style>
+        body { font-family: Arial, sans-serif; margin: 30px; }
+        table { border-collapse: collapse; width: 80%; }
+        th, td { border: 1px solid #ccc; padding: 10px; text-align: left; }
+        th { background-color: #f4f4f4; }
+        a { text-decoration: none; color: blue; }
+    </style>
+</head>
+<body>
+<h2>Enrolled Students</h2>
+
+<table th:if="${#lists.isEmpty(students)} == false">
+    <tr>
+        <th>#</th>
+        <th>Student Name</th>
+        <th>Email</th>
+        <th>Enrollment Date</th>
+    </tr>
+    <tr th:each="student, iter : ${students}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${student.name}"></td>
+        <td th:text="${student.email}"></td>
+        <td th:text="${student.enrollmentDate}"></td>
+    </tr>
+</table>
+
+<div th:if="${#lists.isEmpty(students)}">
+    <p>No students have enrolled in this course yet.</p>
+</div>
+
+<br>
+<a th:href="@{/instructor/dashboard}">← Back to Dashboard</a>
+</body>
+</html>

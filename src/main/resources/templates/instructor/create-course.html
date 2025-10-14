@@ -1,0 +1,21 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Create Course</title>
+</head>
+<body>
+<h2>Create New Course</h2>
+
+<form th:action="@{/instructor/courses}" method="post" th:object="${course}">
+    <label>Title:</label>
+    <input type="text" th:field="*{title}" required><br>
+
+    <label>Description:</label>
+    <textarea th:field="*{description}" required></textarea><br>
+
+    <button type="submit">Save</button>
+</form>
+
+<a th:href="@{/instructor/dashboard}">Back to Dashboard</a>
+</body>
+</html>

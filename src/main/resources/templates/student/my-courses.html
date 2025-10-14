@@ -1,0 +1,13 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>My Courses</title></head>
+<body>
+<h2>My Enrolled Courses</h2>
+<div th:each="enrollment : ${enrollments}">
+    <h3 th:text="${enrollment.course.title}"></h3>
+    <a th:href="@{'/student/courses/' + ${enrollment.course.id} + '/lessons'}">View Lessons</a>
+    <hr>
+</div>
+<a th:href="@{/student/courses}">Browse Courses</a>
+</body>
+</html>

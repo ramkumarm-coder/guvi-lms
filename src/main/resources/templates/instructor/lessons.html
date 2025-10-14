@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Manage Lessons</title>
+</head>
+<body>
+<h2>Manage Lessons</h2>
+
+<div th:if="${success}" th:text="${success}" style="color:green"></div>
+<div th:if="${error}" th:text="${error}" style="color:red"></div>
+
+<a th:href="@{'/instructor/dashboard'}">← Back</a> |
+<a th:href="@{'/lessons/course/' + ${courseId} + '/create'}">+ Add Lesson</a>
+
+<hr/>
+
+<table border="1" width="100%">
+    <thead>
+    <tr>
+        <th>#</th>
+        <th>Title</th>
+        <th>Type</th>
+        <th>Order</th>
+        <th>Media</th>
+        <th>Actions</th>
+    </tr>
+    </thead>
+    <tbody>
+    <tr th:if="${#lists.isEmpty(lessons)}">
+        <td colspan="6">No lessons found</td>
+    </tr>
+    <tr th:each="lesson, iter : ${lessons}">
+        <td th:text="${iter.count}"></td>
+        <td th:text="${lesson.title}"></td>
+        <td th:text="${lesson.contentType}"></td>
+        <td th:text="${lesson.orderIndex}"></td>
+        <td>
+            <a th:if="${lesson.mediaUrl != null and !#strings.isEmpty(lesson.mediaUrl)}"
+               th:href="${lesson.mediaUrl}" target="_blank">View</a>
+            <span th:if="${lesson.mediaUrl == null or #strings.isEmpty(lesson.mediaUrl)}">—</span>
+        </td>
+        <td>
+            <a th:href="@{'/lessons/' + ${lesson.id} + '/edit'}">Edit</a>
+            <form th:action="@{'/lessons/' + ${lesson.id} + '/delete'}" method="post" style="display:inline"
+                  onsubmit="return confirm('Delete lesson?');">
+                <button type="submit">Delete</button>
+            </form>
+        </td>
+    </tr>
+    </tbody>
+</table>
+</body>
+</html>

@@ -1,0 +1,16 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head><title>Browse Courses</title></head>
+<body>
+<h2>Available Courses</h2>
+<div th:each="course : ${courses}">
+    <h3 th:text="${course.title}"></h3>
+    <p th:text="${course.description}"></p>
+    <form th:action="@{'/student/courses/' + ${course.id} + '/enroll'}" method="post">
+        <button type="submit">Enroll</button>
+    </form>
+    <hr>
+</div>
+<a th:href="@{/student/my-courses}">My Courses</a>
+</body>
+</html>

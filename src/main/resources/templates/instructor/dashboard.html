@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <title>Instructor Dashboard</title>
+</head>
+<body>
+<h2>Welcome, Instructor!</h2>
+
+<!-- Use context path-aware URLs -->
+<a th:href="@{/instructor/courses/new}">+ Create New Course</a>
+
+<h3>Your Courses</h3>
+<table border="1">
+    <tr>
+        <th>Title</th>
+        <th>Status</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="course : ${courses}">
+        <td th:text="${course.title}"></td>
+        <td th:text="${course.status}"></td>
+        <td>
+            <a th:href="@{/instructor/courses/{id}/students(id=${course.id})}">View Students</a> |
+            <a th:href="@{/lessons/course/{id}(id=${course.id})}">Manage Lessons</a>
+        </td>
+    </tr>
+</table>
+
+</body>
+</html>

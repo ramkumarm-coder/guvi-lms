@@ -1,6 +1,8 @@
 package com.rk.guvi_lms.service;
 
+import com.rk.guvi_lms.model.Course;
 import com.rk.guvi_lms.model.User;
+import com.rk.guvi_lms.repository.CourseRepository;
 import com.rk.guvi_lms.repository.UserRepository;
 import com.rk.guvi_lms.security.AppUser;
 import lombok.RequiredArgsConstructor;
@@ -16,8 +18,8 @@ public class UserService {
     private final UserRepository userRepository;
     private final PasswordEncoder passwordEncoder;
 
-    public Optional<User> findByUsername(String username) {
-        return userRepository.findByUsername(username);
+    public User findByUsername(String username) {
+        return userRepository.findByUsername(username).orElseThrow(() -> new RuntimeException("USer not found!"));
     }
 
     public User saveUser(User user) {

@@ -1,0 +1,42 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8">
+    <title>Title</title>
+</head>
+<body>
+<h2>Manage Users</h2>
+<table border="1">
+    <tr>
+        <th>ID</th>
+        <th>Username</th>
+        <th>Email</th>
+        <th>Role</th>
+        <th>Actions</th>
+    </tr>
+    <tr th:each="user : ${users}">
+        <td th:text="${user.id}"></td>
+        <td th:text="${user.username}"></td>
+        <td th:text="${user.email}"></td>
+        <td>
+            <form th:action="@{'/admin/users/' + ${user.id} + '/role'}" method="post">
+                <select name="role">
+                    <option th:selected="${user.role == T(com.rk.guvi_lms.model.enums.UserRole).STUDENT}" value="STUDENT">STUDENT</option>
+                    <option th:selected="${user.role == T(com.rk.guvi_lms.model.enums.UserRole).INSTRUCTOR}" value="INSTRUCTOR">INSTRUCTOR
+                    </option>
+                    <option th:selected="${user.role == T(com.rk.guvi_lms.model.enums.UserRole).ADMIN}" value="ADMIN">ADMIN</option>
+                </select>
+                <button type="submit">Update</button>
+            </form>
+        </td>
+        <td>
+            <form th:action="@{'/admin/users/' + ${user.id} + '/delete'}" method="post">
+                <button type="submit" onclick="return confirm('Delete user?')">Delete</button>
+            </form>
+        </td>
+    </tr>
+</table>
+<a th:href="@{/admin/dashboard}">← Back</a>
+
+</body>
+</html>
